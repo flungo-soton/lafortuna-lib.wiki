@@ -10,6 +10,111 @@ Every pin will have a name, as defined in the tables below. The definition of th
 
 For example: to get the port memory location for the `LED`, you would write `LED_PORT`; to get the data direction memory location you would write `LED_DDR`; and to get the pin number on the port, you would write `LED_PIN`
 
+# Visual
+
+## Front
+
+```
+                                 ┌─│─┐
+             ┌┐                  │USB│                  ┌┐
+  ╭──────────┴┴──────────────────┴─│─┴──────────────────┴┴──────────╮
+  │         RESET       La Ruota  Della Fortuna       [AUD_]        │
+  │    ╭───────────────────────────│───────────────────────────╮ USB│
+  │    │ LCD DATA                  ┊ LCD CONTROL               │  ╭─┤
+  │    │ ‾‾‾‾‾‾‾‾                  ┊ ‾‾‾‾‾‾‾‾‾‾‾               │  │ ├┐
+  │    │                           ┊                           │  │ ├┘
+  │    │ Data Bit 0:      [LCD_D0] ┊ Reset:          [LCD_RST] │  │ │
+  │    │ Data Bit 1:      [LCD_D1] ┊                           │  ╰─┤
+  │    │ Data Bit 2:      [LCD_D2] ┊ Data/Command:    [LCD_DC] │ BAT│
+  │    │ Data Bit 3:      [LCD_D3] ┊ Read Enable:     [LCD_RD] │    │
+  │    │ Data Bit 4:      [LCD_D4] ┊ Write Enable:    [LCD_WR] │    │
+  │    │ Data Bit 5:      [LCD_D5] ┊                           │    │
+  │    │ Data Bit 6:      [LCD_D6] ┊ Frame Mark:   [LCD_FMARK] │    │
+  │    │ Data Bit 7:      [LCD_D7] ┊ Vert Sync:    [LCD_VSYNC] │    │
+  │    │                           ┊                           │    │
+  │    ╰───────────────────────────│───────────────────────────╯ ◯  │
+  │                                                            [LED]│
+  │                 ╷──────────────│──────────────╷                 │
+  │                ╱               ^               ╲                │
+  │               ╱              [SWN]              ╲               │
+  │              ╱       ╷─────────│─────────╷       ╲              │
+  │             ╱       ╱  ↶[ROTA]   [ROTB]↷  ╲       ╲             │
+  │            ╱       ╱    ...............    ╲       ╲            │
+  │           ╱       ╱    .               .    ╲       ╲           │
+  │          ╱       ╱    .                 .    ╲       ╲          │
+  │         ╶       ╶    .   ╭─────│─────╮   .    ╴       ╴         │
+  │         │       │   .    │           │    .   │       │         │
+  │         │       │   .    │           │    .   │       │         │
+  │         ─<[SWW] │   .    ─   [SWC]   ─    .   ─ [SWE]>─         │
+  │         │       │   .    │           │    .   │       │         │
+  │         │       │   .    │           │    .   │       │         │
+  │         ╶       ╶    .   ╰─────│─────╯   .    ╴       ╴         │
+  │          ╲       ╲    .                 .    ╱       ╱          │
+  │           ╲       ╲    .               .    ╱       ╱           │
+  │            ╲       ╲    ...............    ╱       ╱            │
+  │             ╲       ╲                     ╱       ╱             │
+  │              ╲       ╵─────────│─────────╵       ╱              │
+  │               ╲              [SWS]              ╱               │
+  │                ╲               v               ╱                │
+  │                 ╵──────────────│──────────────╵                 │
+  │                                                                 │
+  ╰────────────────────────────────│────────────────────────────────╯
+```
+
+## Input/Output Ports (Rear)
+
+```
+                                                           F
+       ┌───────┐                                       ┌───────┐
+       │ G   V │                                 [F1]  │ 1   0 │ [F0]
+  [D6] │ 6   7 └┐ [D7]                           [F3] ┌┘ 3   2 │ [F2]
+  [D4] │ 4   5  │ [D5]                           [F5] │  5   4 │ [F4]
+  [D2] │ 2   3 ┌┘ [D3]                           [F7] └┐ 7   6 │ [F6]
+  [D0] │ 0   1 │  [D1]                                 │ V   G │
+       └───────┘                                       └───────┘
+           D
+```
+
+## Audio Jack
+
+```
+       AUD_TIP
+   ╭╮╱
+   ┝┥_ AUD_RING
+   ┝┥
+   ││─ AUD_SLEVE
+  ╭┴┴╮
+  ┊  ┊
+```
+
+## MicroSD Card
+
+```
+  ╭──────────────────────────╮          ╭────────╮
+  │                           ╲         │ [SD_CD] ╲ Card Detect
+  │                            ╰────────╯          ╲
+  │                                                 ╲
+  │                                                  ╰──────────────╮
+  │                                                     ┌───────┐   │
+  │                            Not connected            │   1   │   │
+  │                                                     ╞═══════╡   │
+  │                            SPI Card Select: [SD_CS] │   2   │   │
+  │                                                     ╞═══════╡   │
+  │                            SPI Data In:     [SD_DI] │   3   │   │
+  │                                                     ╞═══════╧═╕ │
+  │                            VDD (Power)              │   4     │ │
+  │                                                     ╞═══════╤═╛ │
+  │                            SPI Clock:      [SD_CLK] │   5   │   │
+  │                                                     ╞═══════╧═╕ │
+  │                            GND (Ground)             │   6     │ │
+  │                                                     ╞═══════╤═╛ │
+  │                            SPI Data Out:    [SD_DO] │   7   │   │
+  │                                                     ╞═══════╡   │
+  │                            Not connected            │   8   │   │
+  │                                                     └───────┘   │
+  ╰────────────────────────────────│────────────────────────────────╯
+```
+
 # By Type
 
 ## Output
